@@ -1,0 +1,7 @@
+Django==4.2.29
+python-dotenv==1.2.1
+faiss-cpu==1.13.0
+google-genai==1.47.0
+numpy==2.0.2
+gunicorn==21.2.0
+whitenoise==6.7.0

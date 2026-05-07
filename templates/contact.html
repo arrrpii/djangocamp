@@ -1,0 +1,412 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact – CreditCamp</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="navbar__inner">
+        <a href="{% url 'home' %}" class="navbar__logo">
+            <span class="logo-credit">CREDIT</span><span class="logo-camp">CAMP</span>
+        </a>
+        <nav class="navbar__nav">
+            <a href="{% url 'services' %}">Nos services</a>
+            <a href="{% url 'missions' %}">Nos missions</a>
+            <a href="{% url 'actualites' %}">Actualités</a>
+            <a href="{% url 'contact' %}" class="nav--active">Contact</a>
+        </nav>
+        <a href="{% url 'financement' %}" class="btn btn--primary">Demande de financement</a>
+        <button class="navbar__burger" aria-label="Menu" id="burgerBtn">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- PAGE HEADER -->
+<section class="contact-header">
+    <div class="container">
+        <div class="contact-header__inner fade-in">
+            <span class="contact-header__tag">
+                <i data-lucide="message-circle" class="icon-sm"></i>
+                Parlons de votre projet
+            </span>
+            <h1 class="contact-header__title">
+                Contactez <span class="text-green">nos experts</span>
+            </h1>
+            <p class="contact-header__subtitle">
+                Un premier échange gratuit et sans engagement pour évaluer la faisabilité
+                de votre projet et définir la meilleure stratégie de financement.
+            </p>
+            <!-- Reassurance pills -->
+            <div class="contact-header__pills">
+                <span class="contact-pill">
+                    <i data-lucide="clock" class="icon-sm"></i> Réponse sous 48h
+                </span>
+                <span class="contact-pill">
+                    <i data-lucide="shield-check" class="icon-sm"></i> Sans engagement
+                </span>
+                <span class="contact-pill">
+                    <i data-lucide="euro" class="icon-sm"></i> Étude 100% gratuite
+                </span>
+                <span class="contact-pill">
+                    <i data-lucide="map-pin" class="icon-sm"></i> France entière
+                </span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAIN: FORM + SIDEBAR -->
+<section class="contact-main section">
+    <div class="container contact-main__layout">
+
+        <!-- FORM -->
+        <div class="contact-form-wrap fade-in-left">
+            <div class="contact-form-card">
+                <div class="contact-form-card__header">
+                    <h2>Envoyez-nous votre demande</h2>
+                    <p>Tous les champs marqués d'un <span class="required-star">*</span> sont obligatoires.</p>
+                </div>
+
+                <form class="contact-form" id="contactForm" method="post" action="{% url 'contact' %}">
+                    {% csrf_token %}
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prenom">Prénom <span class="required-star">*</span></label>
+                            <div class="form-input-wrap">
+                                <i data-lucide="user" class="form-icon"></i>
+                                <input type="text" id="prenom" name="prenom" placeholder="Jean" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="nom">Nom <span class="required-star">*</span></label>
+                            <div class="form-input-wrap">
+                                <i data-lucide="user" class="form-icon"></i>
+                                <input type="text" id="nom" name="nom" placeholder="Dupont" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email <span class="required-star">*</span></label>
+                            <div class="form-input-wrap">
+                                <i data-lucide="mail" class="form-icon"></i>
+                                <input type="email" id="email" name="email" placeholder="jean.dupont@email.fr" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="telephone">Téléphone <span class="required-star">*</span></label>
+                            <div class="form-input-wrap">
+                                <i data-lucide="phone" class="form-icon"></i>
+                                <input type="tel" id="telephone" name="telephone" placeholder="06 00 00 00 00" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="entreprise">Nom de l'établissement / société</label>
+                        <div class="form-input-wrap">
+                            <i data-lucide="building-2" class="form-icon"></i>
+                            <input type="text" id="entreprise" name="entreprise" placeholder="Camping des Pins SARL">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="type_projet">Type de projet <span class="required-star">*</span></label>
+                            <div class="form-input-wrap form-input-wrap--select">
+                                <i data-lucide="folder-open" class="form-icon"></i>
+                                <select id="type_projet" name="type_projet" required>
+                                    <option value="" disabled selected>Sélectionnez votre projet</option>
+                                    <option value="fonds">Achat de fonds de commerce</option>
+                                    <option value="parts">Achat de parts sociales</option>
+                                    <option value="foncier">Achat de foncier / terrain</option>
+                                    <option value="travaux">Financement de travaux</option>
+                                    <option value="mobil">Mobil-homes &amp; parc locatif</option>
+                                    <option value="materiel">Matériel &amp; équipements</option>
+                                    <option value="tresorerie">Solutions de trésorerie</option>
+                                    <option value="autre">Autre</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="montant">Montant estimé du projet</label>
+                            <div class="form-input-wrap form-input-wrap--select">
+                                <i data-lucide="euro" class="form-icon"></i>
+                                <select id="montant" name="montant">
+                                    <option value="" disabled selected>Fourchette estimée</option>
+                                    <option value="moins100">Moins de 100 000 €</option>
+                                    <option value="100-500">100 000 € – 500 000 €</option>
+                                    <option value="500-1m">500 000 € – 1 000 000 €</option>
+                                    <option value="1m-3m">1 000 000 € – 3 000 000 €</option>
+                                    <option value="plus3m">Plus de 3 000 000 €</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Décrivez votre projet <span class="required-star">*</span></label>
+                        <div class="form-input-wrap form-input-wrap--textarea">
+                            <i data-lucide="pencil" class="form-icon form-icon--top"></i>
+                            <textarea id="message" name="message" rows="5"
+                                placeholder="Décrivez votre projet, sa localisation, votre situation actuelle et toute information utile…" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-group form-group--checkbox">
+                        <label class="form-checkbox">
+                            <input type="checkbox" name="rgpd" required>
+                            <span class="form-checkbox__box"></span>
+                            <span>J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la
+                            <a href="{% url 'confidentialite' %}">politique de confidentialité</a>.</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary contact-form__submit">
+                        Envoyer ma demande <i data-lucide="send" class="icon-sm"></i>
+                    </button>
+
+                    <!-- Success message (shown via JS) -->
+                    <div class="form-success" id="formSuccess" style="display:none;">
+                        <i data-lucide="circle-check"></i>
+                        <div>
+                            <strong>Message envoyé !</strong>
+                            <p>Nous vous répondrons dans les 48 heures ouvrées.</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- SIDEBAR: Contact info -->
+        <aside class="contact-sidebar fade-in-right">
+
+            <!-- Direct contact -->
+            <div class="contact-info-card">
+                <h3>Nos coordonnées</h3>
+                <ul class="contact-info-list">
+                    <li>
+                        <div class="contact-info-icon">
+                            <i data-lucide="phone"></i>
+                        </div>
+                        <div>
+                            <span>Téléphone</span>
+                            <a href="tel:+330972315340">09 72 31 53 40</a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="contact-info-icon">
+                            <i data-lucide="mail"></i>
+                        </div>
+                        <div>
+                            <span>Email</span>
+                            <a href="mailto:contact@creditcamp.fr">contact@creditcamp.fr</a>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="contact-info-icon">
+                            <i data-lucide="map-pin"></i>
+                        </div>
+                        <div>
+                            <span>Adresse</span>
+                            <p>242 Rue Claude Nicolas Ledoux<br>30900 Nîmes</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="contact-info-icon">
+                            <i data-lucide="clock"></i>
+                        </div>
+                        <div>
+                            <span>Horaires</span>
+                            <p>Lun – Ven : 9h00 – 18h00<br>Sam : Sur rendez-vous</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Direct call CTA -->
+            <div class="contact-call-card">
+                <div class="contact-call-card__icon">
+                    <i data-lucide="phone-call"></i>
+                </div>
+                <div>
+                    <h4>Vous préférez appeler ?</h4>
+                    <p>Nos conseillers sont disponibles du lundi au vendredi de 9h à 18h.</p>
+                </div>
+                <a href="tel:+330972315340" class="btn btn--primary">
+                    <i data-lucide="phone" class="icon-sm"></i> 09 72 31 53 40
+                </a>
+            </div>
+
+            <!-- Partner badge -->
+            <div class="contact-partner-card">
+                <img src="{% static 'images/camping-aerial.jpg' %}" alt="Réseau CrediPro" class="contact-partner-card__img">
+                <div class="contact-partner-card__body">
+                    <i data-lucide="award" class="icon-green"></i>
+                    <div>
+                        <strong>Partenaire officiel CrediPro</strong>
+                        <p>Réseau national de courtiers professionnels</p>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+    </div>
+</section>
+
+<!-- REASSURANCE STRIP -->
+<section class="reassurance section--beige">
+    <div class="container reassurance__grid">
+        <div class="reassurance__item fade-in">
+            <div class="reassurance__icon">
+                <i data-lucide="zap"></i>
+            </div>
+            <h4>Réponse sous 48h</h4>
+            <p>Nous analysons votre dossier rapidement et revenons vers vous avec une première évaluation.</p>
+        </div>
+        <div class="reassurance__item fade-in">
+            <div class="reassurance__icon">
+                <i data-lucide="lock"></i>
+            </div>
+            <h4>Données sécurisées</h4>
+            <p>Vos informations sont traitées de manière confidentielle et ne sont jamais transmises sans votre accord.</p>
+        </div>
+        <div class="reassurance__item fade-in">
+            <div class="reassurance__icon">
+                <i data-lucide="badge-check"></i>
+            </div>
+            <h4>Aucun frais à l'avance</h4>
+            <p>Nous sommes rémunérés uniquement au succès — vous ne payez rien si nous n'obtenons pas votre financement.</p>
+        </div>
+        <div class="reassurance__item fade-in">
+            <div class="reassurance__icon">
+                <i data-lucide="users"></i>
+            </div>
+            <h4>Experts secteur HPA</h4>
+            <p>10 ans d'expérience exclusive dans le financement de l'hôtellerie de plein air en France.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer__grid">
+        <div class="footer__brand">
+            <a href="{% url 'home' %}" class="navbar__logo footer__logo">
+                <span class="logo-credit">CREDIT</span><span class="logo-camp">CAMP</span>
+            </a>
+            <p>Courtier en crédit professionnel spécialisé dans l'hôtellerie de plein air. Partenaire du réseau CrediPro.</p>
+            <div class="footer__contact">
+                <a href="tel:+330972315340"><i data-lucide="phone" class="icon-sm icon-pink"></i> 09 72 31 53 40</a>
+                <a href="mailto:contact@creditcamp.fr"><i data-lucide="mail" class="icon-sm icon-purple"></i> contact@creditcamp.fr</a>
+            </div>
+        </div>
+        <div class="footer__col">
+            <h5>Services</h5>
+            <ul>
+                <li><a href="{% url 'services' %}#fonds">Fonds de commerce</a></li>
+                <li><a href="{% url 'services' %}#parts">Parts sociales</a></li>
+                <li><a href="{% url 'services' %}#foncier">Foncier</a></li>
+                <li><a href="{% url 'services' %}#travaux">Travaux &amp; Équipements</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h5>Entreprise</h5>
+            <ul>
+                <li><a href="{% url 'missions' %}">Nos missions</a></li>
+                <li><a href="{% url 'clients' %}">Nos clients</a></li>
+                <li><a href="{% url 'actualites' %}">Actualités</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h5>Légal</h5>
+            <ul>
+                <li><a href="{% url 'mentions' %}">Mentions légales</a></li>
+                <li><a href="{% url 'confidentialite' %}">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer__bottom">
+        <p>© 2026 CreditCamp — Trouvons le financement qu'il vous faut. Tous droits réservés.</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+
+    // Burger
+    const burger = document.getElementById('burgerBtn');
+    const nav = document.querySelector('.navbar__nav');
+    burger.addEventListener('click', () => {
+        nav.classList.toggle('navbar__nav--open');
+        burger.classList.toggle('active');
+    });
+
+    // Navbar scroll
+    const header = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('navbar--scrolled', window.scrollY > 10);
+    });
+
+    // Fade-in observer
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right')
+        .forEach(el => observer.observe(el));
+
+    // Form input focus effects
+    document.querySelectorAll('.form-input-wrap input, .form-input-wrap textarea, .form-input-wrap select')
+        .forEach(input => {
+            input.addEventListener('focus', () => {
+                input.closest('.form-input-wrap').classList.add('focused');
+            });
+            input.addEventListener('blur', () => {
+                input.closest('.form-input-wrap').classList.remove('focused');
+                if (input.value) input.closest('.form-input-wrap').classList.add('filled');
+                else input.closest('.form-input-wrap').classList.remove('filled');
+            });
+        });
+
+    // Form submit (demo — shows success message)
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const successMsg = document.getElementById('formSuccess');
+        const submitBtn = form.querySelector('.contact-form__submit');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i data-lucide="loader-circle" class="icon-sm spin"></i> Envoi en cours…';
+        lucide.createIcons();
+        setTimeout(() => {
+            form.querySelectorAll('input, textarea, select').forEach(f => f.value = '');
+            submitBtn.style.display = 'none';
+            successMsg.style.display = 'flex';
+            lucide.createIcons();
+        }, 1500);
+    });
+});
+</script>
+
+</body>
+</html>

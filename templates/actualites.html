@@ -1,0 +1,402 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualités – CreditCamp</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/actualites.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="navbar__inner">
+        <a href="{% url 'home' %}" class="navbar__logo">
+            <span class="logo-credit">CREDIT</span><span class="logo-camp">CAMP</span>
+        </a>
+        <nav class="navbar__nav">
+            <a href="{% url 'services' %}">Nos services</a>
+            <a href="{% url 'missions' %}">Nos missions</a>
+            <a href="{% url 'actualites' %}" class="nav--active">Actualités</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+        <a href="{% url 'financement' %}" class="btn btn--primary">Demande de financement</a>
+        <button class="navbar__burger" aria-label="Menu" id="burgerBtn">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- PAGE HEADER -->
+<section class="blog-header">
+    <div class="container">
+        <div class="blog-header__inner fade-in">
+            <span class="blog-header__tag">
+                <i data-lucide="trending-up" class="icon-sm"></i>
+                Blog &amp; Actualités
+            </span>
+            <h1 class="blog-header__title">
+                Actualités de l'<span class="text-green">hôtellerie de plein air</span>
+            </h1>
+            <p class="blog-header__subtitle">
+                Tendances du marché, conseils de financement, réglementation et opportunités
+                — restez informé sur le secteur HPA.
+            </p>
+            <!-- Filter tabs -->
+            <div class="blog-filter" id="filterTabs">
+                <button class="blog-filter__btn blog-filter__btn--active" data-cat="tous">Tous</button>
+                <button class="blog-filter__btn" data-cat="tendances">Tendances</button>
+                <button class="blog-filter__btn" data-cat="financement">Financement</button>
+                <button class="blog-filter__btn" data-cat="guide">Guide</button>
+                <button class="blog-filter__btn" data-cat="marche">Marché</button>
+                <button class="blog-filter__btn" data-cat="reglementation">Réglementation</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<section class="blog-main section">
+    <div class="container blog-main__layout">
+
+        <!-- LEFT: Articles -->
+        <div class="blog-articles">
+
+            <!-- Featured article -->
+            <article class="blog-featured fade-in" data-cat="tendances">
+                <div class="blog-featured__img-wrap">
+                    <img src="{% static 'images/camping-aerial.jpg' %}" alt="Hôtellerie de plein air 2026">
+                    <span class="blog-tag blog-tag--green">Tendances</span>
+                </div>
+                <div class="blog-featured__body">
+                    <div class="blog-featured__meta">
+                        <span><i data-lucide="calendar" class="icon-sm"></i> 25 mars 2026</span>
+                        <span><i data-lucide="clock" class="icon-sm"></i> 6 min</span>
+                    </div>
+                    <h2 class="blog-featured__title">
+                        Hôtellerie de plein air : un secteur en pleine croissance en 2026
+                    </h2>
+                    <p class="blog-featured__excerpt">
+                        Le marché de l'hôtellerie de plein air continue sa progression remarquable
+                        avec +8% de fréquentation. Découvrez les tendances clés et les opportunités
+                        de financement pour les entrepreneurs du secteur.
+                    </p>
+                    <a href="#" class="btn btn--primary blog-featured__cta">
+                        Lire l'article <i data-lucide="arrow-right" class="icon-sm"></i>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Article grid -->
+            <div class="blog-grid" id="articleGrid">
+
+                <article class="blog-card fade-in" data-cat="financement">
+                    <div class="blog-card__img-wrap">
+                        <img src="{% static 'images/services-hero.jpg' %}" alt="Glamping financement">
+                        <span class="blog-tag">Financement</span>
+                    </div>
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">
+                            <span><i data-lucide="tag" class="icon-sm"></i> Financement</span>
+                            <span>4 min</span>
+                        </div>
+                        <h3 class="blog-card__title">Glamping : comment financer votre montée en gamme ?</h3>
+                        <p class="blog-card__excerpt">Le glamping explose en France. Tentes lodges, cabanes perchées, bulles transparentes… Tour d'horizon des solutions de financement pour...</p>
+                        <div class="blog-card__footer">
+                            <span><i data-lucide="calendar" class="icon-sm"></i> 18 mars 2026</span>
+                            <a href="#" class="blog-card__link">Lire <i data-lucide="arrow-right" class="icon-sm"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card fade-in" data-cat="guide">
+                    <div class="blog-card__img-wrap">
+                        <img src="{% static 'images/team-meeting.jpg' %}" alt="Rachat camping">
+                        <span class="blog-tag">Guide</span>
+                    </div>
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">
+                            <span><i data-lucide="tag" class="icon-sm"></i> Guide</span>
+                            <span>5 min</span>
+                        </div>
+                        <h3 class="blog-card__title">Rachat de camping : les étapes clés d'un financement réussi</h3>
+                        <p class="blog-card__excerpt">De l'évaluation du fonds de commerce à la signature chez le notaire, voici les points essentiels pour sécuriser le financement de...</p>
+                        <div class="blog-card__footer">
+                            <span><i data-lucide="calendar" class="icon-sm"></i> 10 mars 2026</span>
+                            <a href="#" class="blog-card__link">Lire <i data-lucide="arrow-right" class="icon-sm"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card fade-in" data-cat="marche">
+                    <div class="blog-card__img-wrap">
+                        <img src="{% static 'images/camping-aerial.jpg' %}" alt="Taux intérêt 2026">
+                        <span class="blog-tag">Marché</span>
+                    </div>
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">
+                            <span><i data-lucide="tag" class="icon-sm"></i> Marché</span>
+                            <span>3 min</span>
+                        </div>
+                        <h3 class="blog-card__title">Taux d'intérêt 2026 : ce que cela change pour les pros du camping</h3>
+                        <p class="blog-card__excerpt">Avec la baisse progressive des taux directeurs, les conditions d'emprunt s'améliorent pour les professionnels de l'HPA. Notre analyse...</p>
+                        <div class="blog-card__footer">
+                            <span><i data-lucide="calendar" class="icon-sm"></i> 2 mars 2026</span>
+                            <a href="#" class="blog-card__link">Lire <i data-lucide="arrow-right" class="icon-sm"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card fade-in" data-cat="reglementation">
+                    <div class="blog-card__img-wrap">
+                        <img src="{% static 'images/hero-camping.jpg' %}" alt="Réglementation camping">
+                        <span class="blog-tag">Réglementation</span>
+                    </div>
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">
+                            <span><i data-lucide="tag" class="icon-sm"></i> Réglementation</span>
+                            <span>4 min</span>
+                        </div>
+                        <h3 class="blog-card__title">Nouvelle réglementation camping 2026 : ce qu'il faut savoir</h3>
+                        <p class="blog-card__excerpt">Les nouvelles normes environnementales et de sécurité impactent les campings. Ce qu'il faut anticiper pour votre établissement...</p>
+                        <div class="blog-card__footer">
+                            <span><i data-lucide="calendar" class="icon-sm"></i> 28 fév 2026</span>
+                            <a href="#" class="blog-card__link">Lire <i data-lucide="arrow-right" class="icon-sm"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card fade-in" data-cat="financement">
+                    <div class="blog-card__img-wrap">
+                        <img src="{% static 'images/camping-aerial.jpg' %}" alt="Rentabilité camping">
+                        <span class="blog-tag">Financement</span>
+                    </div>
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">
+                            <span><i data-lucide="tag" class="icon-sm"></i> Financement</span>
+                            <span>5 min</span>
+                        </div>
+                        <h3 class="blog-card__title">5 conseils pour optimiser la rentabilité de votre camping</h3>
+                        <p class="blog-card__excerpt">Entre gestion des coûts, diversification des revenus et financement stratégique, voici les leviers essentiels pour maximiser...</p>
+                        <div class="blog-card__footer">
+                            <span><i data-lucide="calendar" class="icon-sm"></i> 20 fév 2026</span>
+                            <a href="#" class="blog-card__link">Lire <i data-lucide="arrow-right" class="icon-sm"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card fade-in" data-cat="financement">
+                    <div class="blog-card__img-wrap">
+                        <img src="{% static 'images/services-hero.jpg' %}" alt="Leasing mobil-home">
+                        <span class="blog-tag">Financement</span>
+                    </div>
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">
+                            <span><i data-lucide="tag" class="icon-sm"></i> Financement</span>
+                            <span>4 min</span>
+                        </div>
+                        <h3 class="blog-card__title">Leasing mobil-home : avantages fiscaux décryptés</h3>
+                        <p class="blog-card__excerpt">Le leasing de mobil-homes offre des avantages fiscaux souvent méconnus. Analyse complète des dispositifs disponibles en 2026...</p>
+                        <div class="blog-card__footer">
+                            <span><i data-lucide="calendar" class="icon-sm"></i> 14 fév 2026</span>
+                            <a href="#" class="blog-card__link">Lire <i data-lucide="arrow-right" class="icon-sm"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="blog-card fade-in" data-cat="tendances">
+                    <div class="blog-card__img-wrap">
+                        <img src="{% static 'images/camping-aerial.jpg' %}" alt="Salon SETT 2026">
+                        <span class="blog-tag">Tendances</span>
+                    </div>
+                    <div class="blog-card__body">
+                        <div class="blog-card__meta">
+                            <span><i data-lucide="tag" class="icon-sm"></i> Tendances</span>
+                            <span>3 min</span>
+                        </div>
+                        <h3 class="blog-card__title">Salon SETT 2026 : les innovations à retenir</h3>
+                        <p class="blog-card__excerpt">Le Salon Européen des Techniques du Tourisme a mis en avant des innovations majeures pour le secteur de l'hôtellerie de plein air...</p>
+                        <div class="blog-card__footer">
+                            <span><i data-lucide="calendar" class="icon-sm"></i> 8 fév 2026</span>
+                            <a href="#" class="blog-card__link">Lire <i data-lucide="arrow-right" class="icon-sm"></i></a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+            <!-- No results message -->
+            <div class="blog-empty" id="blogEmpty" style="display:none;">
+                <i data-lucide="search-x"></i>
+                <p>Aucun article dans cette catégorie pour le moment.</p>
+            </div>
+        </div>
+
+        <!-- RIGHT: Sidebar -->
+        <aside class="blog-sidebar">
+
+            <!-- Newsletter -->
+            <div class="sidebar-card fade-in">
+                <div class="sidebar-card__header">
+                    <span class="sidebar-card__icon">📬</span>
+                    <h4>Newsletter HPA</h4>
+                </div>
+                <p>Recevez chaque mois les dernières actualités du secteur et nos conseils de financement.</p>
+                <div class="sidebar-newsletter">
+                    <input type="email" placeholder="Votre email" class="sidebar-newsletter__input">
+                    <button class="btn btn--primary sidebar-newsletter__btn">S'inscrire</button>
+                </div>
+            </div>
+
+            <!-- Popular articles -->
+            <div class="sidebar-card fade-in">
+                <div class="sidebar-card__header">
+                    <span class="sidebar-card__icon">📈</span>
+                    <h4>Articles populaires</h4>
+                </div>
+                <ul class="sidebar-popular">
+                    <li>
+                        <a href="#">Nouvelle réglementation camping 2026 : ce qu'il faut savoir</a>
+                        <span>28 fév 2026</span>
+                    </li>
+                    <li>
+                        <a href="#">5 conseils pour optimiser la rentabilité de votre camping</a>
+                        <span>20 fév 2026</span>
+                    </li>
+                    <li>
+                        <a href="#">Leasing mobil-home : avantages fiscaux décryptés</a>
+                        <span>14 fév 2026</span>
+                    </li>
+                    <li>
+                        <a href="#">Salon SETT 2026 : les innovations à retenir</a>
+                        <span>8 fév 2026</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- CTA card -->
+            <div class="sidebar-card sidebar-card--green fade-in">
+                <h4>Un projet de financement ?</h4>
+                <p>Nos courtiers spécialisés HPA vous accompagnent dans toutes vos démarches.</p>
+                <a href="{% url 'financement' %}" class="btn btn--cta-outline sidebar-cta-btn">
+                    Demande de financement
+                </a>
+            </div>
+
+        </aside>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer__grid">
+        <div class="footer__brand">
+            <a href="{% url 'home' %}" class="navbar__logo footer__logo">
+                <span class="logo-credit">CREDIT</span><span class="logo-camp">CAMP</span>
+            </a>
+            <p>Courtier en crédit professionnel spécialisé dans l'hôtellerie de plein air. Partenaire du réseau CrediPro.</p>
+            <div class="footer__contact">
+                <a href="tel:+330972315340"><i data-lucide="phone" class="icon-sm icon-pink"></i> 09 72 31 53 40</a>
+                <a href="mailto:contact@creditcamp.fr"><i data-lucide="mail" class="icon-sm icon-purple"></i> contact@creditcamp.fr</a>
+            </div>
+        </div>
+        <div class="footer__col">
+            <h5>Services</h5>
+            <ul>
+                <li><a href="{% url 'services' %}#fonds">Fonds de commerce</a></li>
+                <li><a href="{% url 'services' %}#parts">Parts sociales</a></li>
+                <li><a href="{% url 'services' %}#foncier">Foncier</a></li>
+                <li><a href="{% url 'services' %}#travaux">Travaux &amp; Équipements</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h5>Entreprise</h5>
+            <ul>
+                <li><a href="{% url 'missions' %}">Nos missions</a></li>
+                <li><a href="{% url 'clients' %}">Nos clients</a></li>
+                <li><a href="{% url 'actualites' %}">Actualités</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h5>Légal</h5>
+            <ul>
+                <li><a href="{% url 'mentions' %}">Mentions légales</a></li>
+                <li><a href="{% url 'confidentialite' %}">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer__bottom">
+        <p>© 2026 CreditCamp — Trouvons le financement qu'il vous faut. Tous droits réservés.</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+
+    // Burger
+    const burger = document.getElementById('burgerBtn');
+    const nav = document.querySelector('.navbar__nav');
+    burger.addEventListener('click', () => {
+        nav.classList.toggle('navbar__nav--open');
+        burger.classList.toggle('active');
+    });
+
+    // Navbar scroll
+    const header = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('navbar--scrolled', window.scrollY > 10);
+    });
+
+    // Fade-in observer
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right')
+        .forEach(el => observer.observe(el));
+
+    
+    // Category filter
+        const filterBtns = document.querySelectorAll('.blog-filter__btn');
+        const articles = document.querySelectorAll('.blog-grid [data-cat]');
+        const featured = document.querySelector('.blog-featured');
+        const emptyMsg = document.getElementById('blogEmpty');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                filterBtns.forEach(b => b.classList.remove('blog-filter__btn--active'));
+                btn.classList.add('blog-filter__btn--active');
+        
+                const cat = btn.dataset.cat;
+        
+                // Always show featured article
+                featured.style.display = '';
+        
+                // Filter grid articles
+                let visible = 0;
+                articles.forEach(article => {
+                    const match = cat === 'tous' || article.dataset.cat === cat;
+                    article.style.display = match ? '' : 'none';
+                    if (match) visible++;
+                });
+        
+                emptyMsg.style.display = visible === 0 ? 'flex' : 'none';
+            });
+        });
+});
+</script>
+
+</body>
+</html>

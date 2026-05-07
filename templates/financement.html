@@ -1,0 +1,569 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demande de financement – CreditCamp</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/financement.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="navbar__inner">
+        <a href="{% url 'home' %}" class="navbar__logo">
+            <span class="logo-credit">CREDIT</span><span class="logo-camp">CAMP</span>
+        </a>
+        <nav class="navbar__nav">
+            <a href="{% url 'services' %}">Nos services</a>
+            <a href="{% url 'missions' %}">Nos missions</a>
+            <a href="{% url 'actualites' %}">Actualités</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+        <a href="{% url 'financement' %}" class="btn btn--primary nav--active-btn">Demande de financement</a>
+        <button class="navbar__burger" aria-label="Menu" id="burgerBtn">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="fin-hero">
+    <div class="fin-hero__bg">
+        <img src="{% static 'images/camping-aerial.jpg' %}" alt="Demande de financement" class="fin-hero__img">
+        <div class="fin-hero__overlay"></div>
+    </div>
+    <div class="fin-hero__content fade-in">
+        <span class="fin-hero__badge">
+            <i data-lucide="send" class="icon-sm"></i>
+            Demande en ligne — 100% gratuit
+        </span>
+        <h1 class="fin-hero__title">
+            Demande de<br>
+            <span class="text-orange">financement</span>
+        </h1>
+        <p class="fin-hero__subtitle">
+            Remplissez notre formulaire et recevez une étude personnalisée sous 48h.
+            Nos experts HPA vous accompagnent à chaque étape.
+        </p>
+    </div>
+    <!-- Trust bar -->
+    <div class="fin-hero__trust">
+        <div class="fin-trust__item">
+            <div class="fin-trust__icon"><i data-lucide="shield-check"></i></div>
+            <div>
+                <strong>Étude 100% gratuite</strong>
+                <span>Sans engagement ni frais cachés</span>
+            </div>
+        </div>
+        <div class="fin-trust__item">
+            <div class="fin-trust__icon"><i data-lucide="clock"></i></div>
+            <div>
+                <strong>Réponse sous 48h</strong>
+                <span>Un expert vous rappelle rapidement</span>
+            </div>
+        </div>
+        <div class="fin-trust__item">
+            <div class="fin-trust__icon"><i data-lucide="award"></i></div>
+            <div>
+                <strong>85% de taux de succès</strong>
+                <span>+250 projets financés</span>
+            </div>
+        </div>
+        <div class="fin-trust__item">
+            <div class="fin-trust__icon"><i data-lucide="building-2"></i></div>
+            <div>
+                <strong>12+ partenaires bancaires</strong>
+                <span>BNP, BPI, CIC, et bien d'autres</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- MULTI-STEP FORM -->
+<section class="fin-form-section section">
+    <div class="container fin-form-layout">
+
+        <!-- FORM AREA -->
+        <div class="fin-form-main fade-in-left">
+
+            <!-- Stepper -->
+            <div class="fin-stepper" id="stepper">
+                <div class="fin-step fin-step--active" data-step="1">
+                    <div class="fin-step__bubble">
+                        <i data-lucide="file-text" class="icon-sm"></i>
+                        <i data-lucide="circle-check" class="icon-sm fin-step__check"></i>
+                    </div>
+                    <span>Votre projet</span>
+                </div>
+                <div class="fin-step__arrow"><i data-lucide="chevron-right" class="icon-sm"></i></div>
+                <div class="fin-step" data-step="2">
+                    <div class="fin-step__bubble">
+                        <i data-lucide="user" class="icon-sm"></i>
+                        <i data-lucide="circle-check" class="icon-sm fin-step__check"></i>
+                    </div>
+                    <span>Vos coordonnées</span>
+                </div>
+                <div class="fin-step__arrow"><i data-lucide="chevron-right" class="icon-sm"></i></div>
+                <div class="fin-step" data-step="3">
+                    <div class="fin-step__bubble">
+                        <i data-lucide="euro" class="icon-sm"></i>
+                        <i data-lucide="circle-check" class="icon-sm fin-step__check"></i>
+                    </div>
+                    <span>Détails</span>
+                </div>
+            </div>
+
+            <!-- ── STEP 1: Votre projet ── -->
+            <div class="fin-panel" id="panel-1">
+                <h2 class="fin-panel__title">Quel est votre projet ?</h2>
+                <p class="fin-panel__subtitle">Sélectionnez le type de financement recherché</p>
+
+                <div class="fin-project-grid" id="projectGrid">
+                    <button class="fin-project-card" data-value="fonds" type="button">
+                        <div class="fin-project-card__icon"><i data-lucide="store"></i></div>
+                        <span>Achat de fonds de commerce</span>
+                    </button>
+                    <button class="fin-project-card" data-value="foncier" type="button">
+                        <div class="fin-project-card__icon"><i data-lucide="map-pin"></i></div>
+                        <span>Achat de foncier / terrain</span>
+                    </button>
+                    <button class="fin-project-card" data-value="parts" type="button">
+                        <div class="fin-project-card__icon"><i data-lucide="users"></i></div>
+                        <span>Achat de parts sociales</span>
+                    </button>
+                    <button class="fin-project-card" data-value="travaux" type="button">
+                        <div class="fin-project-card__icon"><i data-lucide="wrench"></i></div>
+                        <span>Financement de travaux</span>
+                    </button>
+                    <button class="fin-project-card" data-value="mobil" type="button">
+                        <div class="fin-project-card__icon"><i data-lucide="tent"></i></div>
+                        <span>Mobil-homes &amp; parc locatif</span>
+                    </button>
+                    <button class="fin-project-card" data-value="materiel" type="button">
+                        <div class="fin-project-card__icon"><i data-lucide="package"></i></div>
+                        <span>Matériel &amp; équipements</span>
+                    </button>
+                </div>
+
+                <div class="fin-field-group">
+                    <label>Budget estimé</label>
+                    <div class="fin-select-wrap">
+                        <select id="budget">
+                            <option value="" disabled selected>Sélectionnez une fourchette</option>
+                            <option value="moins100">Moins de 100 000 €</option>
+                            <option value="100-500">100 000 € – 500 000 €</option>
+                            <option value="500-1m">500 000 € – 1 000 000 €</option>
+                            <option value="1m-3m">1 000 000 € – 3 000 000 €</option>
+                            <option value="plus3m">Plus de 3 000 000 €</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="fin-select-icon"></i>
+                    </div>
+                </div>
+
+                <div class="fin-field-group">
+                    <label>Type de structure</label>
+                    <div class="fin-radio-group">
+                        <label class="fin-radio">
+                            <input type="radio" name="structure" value="existante" checked>
+                            <span class="fin-radio__dot"></span>
+                            Structure existante
+                        </label>
+                        <label class="fin-radio">
+                            <input type="radio" name="structure" value="creation">
+                            <span class="fin-radio__dot"></span>
+                            Création / Reprise
+                        </label>
+                    </div>
+                </div>
+
+                <div class="fin-panel__nav">
+                    <div></div>
+                    <button class="btn btn--primary fin-next-btn" id="next1" type="button">
+                        Suivant <i data-lucide="arrow-right" class="icon-sm"></i>
+                    </button>
+                </div>
+                <p class="fin-error" id="error1" style="display:none;">
+                    <i data-lucide="alert-circle" class="icon-sm"></i>
+                    Veuillez sélectionner un type de projet.
+                </p>
+            </div>
+
+            <!-- ── STEP 2: Vos coordonnées ── -->
+            <div class="fin-panel" id="panel-2" style="display:none;">
+                <h2 class="fin-panel__title">Vos coordonnées</h2>
+                <p class="fin-panel__subtitle">Pour que notre expert puisse vous recontacter</p>
+
+                <div class="fin-form-grid">
+                    <div class="fin-field-group">
+                        <label>Nom <span class="req">*</span></label>
+                        <input type="text" id="nom" placeholder="Dupont" required>
+                    </div>
+                    <div class="fin-field-group">
+                        <label>Prénom</label>
+                        <input type="text" id="prenom" placeholder="Jean">
+                    </div>
+                    <div class="fin-field-group">
+                        <label>Email <span class="req">*</span></label>
+                        <input type="email" id="email" placeholder="jean@camping.fr" required>
+                    </div>
+                    <div class="fin-field-group">
+                        <label>Téléphone <span class="req">*</span></label>
+                        <input type="tel" id="telephone" placeholder="06 12 34 56 78" required>
+                    </div>
+                    <div class="fin-field-group">
+                        <label>Société / Camping</label>
+                        <input type="text" id="societe" placeholder="Camping Les Pins">
+                    </div>
+                    <div class="fin-field-group">
+                        <label>Ville</label>
+                        <input type="text" id="ville" placeholder="Montpellier">
+                    </div>
+                </div>
+
+                <div class="fin-panel__nav">
+                    <button class="btn fin-back-btn" id="back2" type="button">
+                        <i data-lucide="arrow-left" class="icon-sm"></i> Précédent
+                    </button>
+                    <button class="btn btn--primary fin-next-btn" id="next2" type="button">
+                        Suivant <i data-lucide="arrow-right" class="icon-sm"></i>
+                    </button>
+                </div>
+                <p class="fin-error" id="error2" style="display:none;">
+                    <i data-lucide="alert-circle" class="icon-sm"></i>
+                    Veuillez remplir les champs obligatoires (Nom, Email, Téléphone).
+                </p>
+            </div>
+
+            <!-- ── STEP 3: Détails ── -->
+            <div class="fin-panel" id="panel-3" style="display:none;">
+                <h2 class="fin-panel__title">Précisions sur votre projet</h2>
+                <p class="fin-panel__subtitle">Ces informations nous aident à préparer votre dossier</p>
+
+                <div class="fin-form-grid">
+                    <div class="fin-field-group">
+                        <label>Apport personnel</label>
+                        <div class="fin-select-wrap">
+                            <select id="apport">
+                                <option value="" disabled selected>Montant de l'apport</option>
+                                <option value="0">Pas d'apport</option>
+                                <option value="moins10">Moins de 10%</option>
+                                <option value="10-20">10% – 20%</option>
+                                <option value="20-30">20% – 30%</option>
+                                <option value="plus30">Plus de 30%</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="fin-select-icon"></i>
+                        </div>
+                    </div>
+                    <div class="fin-field-group">
+                        <label>Délai souhaité</label>
+                        <div class="fin-select-wrap">
+                            <select id="delai">
+                                <option value="" disabled selected>Quand démarrer ?</option>
+                                <option value="immediat">Le plus tôt possible</option>
+                                <option value="3mois">Dans les 3 mois</option>
+                                <option value="6mois">Dans les 6 mois</option>
+                                <option value="1an">Dans l'année</option>
+                            </select>
+                            <i data-lucide="chevron-down" class="fin-select-icon"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fin-field-group fin-field-group--full">
+                    <label>Décrivez votre projet</label>
+                    <textarea id="description" rows="5"
+                        placeholder="Précisez le type de camping, le nombre de mobil-homes, les travaux envisagés, etc."></textarea>
+                </div>
+
+                <div class="fin-field-group fin-field-group--full">
+                    <label class="fin-checkbox">
+                        <input type="checkbox" id="rgpd" required>
+                        <span class="fin-checkbox__box"></span>
+                        <span>J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la
+                        <a href="{% url 'confidentialite' %}">politique de confidentialité</a>.</span>
+                    </label>
+                </div>
+
+                <div class="fin-panel__nav">
+                    <button class="btn fin-back-btn" id="back3" type="button">
+                        <i data-lucide="arrow-left" class="icon-sm"></i> Précédent
+                    </button>
+                    <button class="btn btn--primary fin-submit-btn" id="submitBtn" type="button">
+                        <i data-lucide="send" class="icon-sm"></i> Envoyer ma demande
+                    </button>
+                </div>
+                <p class="fin-error" id="error3" style="display:none;">
+                    <i data-lucide="alert-circle" class="icon-sm"></i>
+                    Veuillez accepter la politique de confidentialité.
+                </p>
+            </div>
+
+            <!-- ── SUCCESS ── -->
+            <div class="fin-panel fin-success" id="panel-success" style="display:none;">
+                <div class="fin-success__icon">
+                    <i data-lucide="circle-check"></i>
+                </div>
+                <h2>Demande envoyée !</h2>
+                <p>Merci pour votre demande. Un de nos experts HPA va analyser votre dossier et vous recontactera sous <strong>48 heures ouvrées</strong>.</p>
+                <div class="fin-success__pills">
+                    <span><i data-lucide="clock" class="icon-sm"></i> Réponse sous 48h</span>
+                    <span><i data-lucide="phone" class="icon-sm"></i> Rappel personnalisé</span>
+                </div>
+                <a href="{% url 'home' %}" class="btn btn--primary">
+                    Retour à l'accueil <i data-lucide="arrow-right" class="icon-sm"></i>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside class="fin-sidebar fade-in-right">
+
+            <!-- Help card -->
+            <div class="fin-sidebar-card">
+                <h4>Besoin d'aide ?</h4>
+                <p>Nos conseillers sont disponibles pour vous guider dans votre demande.</p>
+                <a href="tel:+330972315340" class="fin-sidebar-contact">
+                    <div class="fin-sidebar-contact__icon"><i data-lucide="phone"></i></div>
+                    <span>09 72 31 53 40</span>
+                </a>
+                <a href="mailto:contact@camp.fr" class="fin-sidebar-contact">
+                    <div class="fin-sidebar-contact__icon"><i data-lucide="mail"></i></div>
+                    <span>contact@creditcamp.fr</span>
+                </a>
+                <div class="fin-sidebar-contact fin-sidebar-contact--no-link">
+                    <div class="fin-sidebar-contact__icon"><i data-lucide="map-pin"></i></div>
+                    <span>Montpellier, France</span>
+                </div>
+            </div>
+
+            <!-- How it works -->
+            <div class="fin-sidebar-card">
+                <h4>Comment ça marche ?</h4>
+                <ul class="fin-how-list">
+                    <li>
+                        <span class="fin-how-num">1</span>
+                        <span>Remplissez le formulaire en ligne</span>
+                    </li>
+                    <li>
+                        <span class="fin-how-num">2</span>
+                        <span>Un expert analyse votre dossier sous 48h</span>
+                    </li>
+                    <li>
+                        <span class="fin-how-num">3</span>
+                        <span>Nous sollicitons nos 12+ partenaires bancaires</span>
+                    </li>
+                    <li>
+                        <span class="fin-how-num">4</span>
+                        <span>Vous recevez la meilleure offre de financement</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Stats card -->
+            <div class="fin-sidebar-card fin-sidebar-stats">
+                <div class="fin-stat">
+                    <strong>250+</strong>
+                    <span>Projets financés</span>
+                </div>
+                <div class="fin-stat">
+                    <strong>100M€</strong>
+                    <span>De financements</span>
+                </div>
+                <div class="fin-stat">
+                    <strong>85%</strong>
+                    <span>Taux de succès</span>
+                </div>
+                <div class="fin-stat">
+                    <strong>10+</strong>
+                    <span>Ans d'expertise</span>
+                </div>
+            </div>
+
+        </aside>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer__grid">
+        <div class="footer__brand">
+            <a href="{% url 'home' %}" class="navbar__logo footer__logo">
+                <span class="logo-credit">CREDIT</span><span class="logo-camp">CAMP</span>
+            </a>
+            <p>Courtier en crédit professionnel spécialisé dans l'hôtellerie de plein air. Partenaire du réseau CrediPro.</p>
+            <div class="footer__contact">
+                <a href="tel:+330972315340"><i data-lucide="phone" class="icon-sm icon-pink"></i> 09 72 31 53 40</a>
+                <a href="mailto:contact@creditcamp.fr"><i data-lucide="mail" class="icon-sm icon-purple"></i> contact@creditcamp.fr</a>
+            </div>
+        </div>
+        <div class="footer__col">
+            <h5>Services</h5>
+            <ul>
+                <li><a href="{% url 'services' %}#fonds">Fonds de commerce</a></li>
+                <li><a href="{% url 'services' %}#parts">Parts sociales</a></li>
+                <li><a href="{% url 'services' %}#foncier">Foncier</a></li>
+                <li><a href="{% url 'services' %}#travaux">Travaux &amp; Équipements</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h5>Entreprise</h5>
+            <ul>
+                <li><a href="{% url 'missions' %}">Nos missions</a></li>
+                <li><a href="{% url 'clients' %}">Nos clients</a></li>
+                <li><a href="{% url 'actualites' %}">Actualités</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h5>Légal</h5>
+            <ul>
+                <li><a href="{% url 'mentions' %}">Mentions légales</a></li>
+                <li><a href="{% url 'confidentialite' %}">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer__bottom">
+        <p>© 2026 CreditCamp — Trouvons le financement qu'il vous faut. Tous droits réservés.</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+
+    // Burger
+    const burger = document.getElementById('burgerBtn');
+    const nav = document.querySelector('.navbar__nav');
+    burger.addEventListener('click', () => {
+        nav.classList.toggle('navbar__nav--open');
+        burger.classList.toggle('active');
+    });
+
+    // Navbar scroll
+    const header = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('navbar--scrolled', window.scrollY > 10);
+    });
+
+    // Fade-in
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right')
+        .forEach(el => observer.observe(el));
+
+    // ── STEP LOGIC ──
+    let currentStep = 1;
+    let selectedProject = null;
+
+    const panels = { 1: 'panel-1', 2: 'panel-2', 3: 'panel-3', success: 'panel-success' };
+    const steps = document.querySelectorAll('.fin-step');
+
+    function showPanel(id) {
+        ['panel-1','panel-2','panel-3','panel-success'].forEach(p => {
+            document.getElementById(p).style.display = 'none';
+        });
+        document.getElementById(id).style.display = 'block';
+        window.scrollTo({ top: document.querySelector('.fin-form-section').offsetTop - 80, behavior: 'smooth' });
+        lucide.createIcons();
+    }
+
+    function updateStepper(step) {
+        steps.forEach((s, i) => {
+            s.classList.remove('fin-step--active', 'fin-step--done');
+            const num = i + 1;
+            if (num < step) s.classList.add('fin-step--done');
+            else if (num === step) s.classList.add('fin-step--active');
+        });
+    }
+
+    // Project card selection
+    document.querySelectorAll('.fin-project-card').forEach(card => {
+        card.addEventListener('click', () => {
+            document.querySelectorAll('.fin-project-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            selectedProject = card.dataset.value;
+            document.getElementById('error1').style.display = 'none';
+        });
+    });
+
+    // Step 1 → 2
+    document.getElementById('next1').addEventListener('click', () => {
+        if (!selectedProject) {
+            document.getElementById('error1').style.display = 'flex';
+            return;
+        }
+        currentStep = 2;
+        updateStepper(2);
+        showPanel('panel-2');
+    });
+
+    // Step 2 → 1
+    document.getElementById('back2').addEventListener('click', () => {
+        currentStep = 1;
+        updateStepper(1);
+        showPanel('panel-1');
+    });
+
+    // Step 2 → 3
+    document.getElementById('next2').addEventListener('click', () => {
+        const nom = document.getElementById('nom').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const tel = document.getElementById('telephone').value.trim();
+        if (!nom || !email || !tel) {
+            document.getElementById('error2').style.display = 'flex';
+            return;
+        }
+        document.getElementById('error2').style.display = 'none';
+        currentStep = 3;
+        updateStepper(3);
+        showPanel('panel-3');
+    });
+
+    // Step 3 → 2
+    document.getElementById('back3').addEventListener('click', () => {
+        currentStep = 2;
+        updateStepper(2);
+        showPanel('panel-2');
+    });
+
+    // Submit
+    document.getElementById('submitBtn').addEventListener('click', () => {
+        const rgpd = document.getElementById('rgpd').checked;
+        if (!rgpd) {
+            document.getElementById('error3').style.display = 'flex';
+            return;
+        }
+        document.getElementById('error3').style.display = 'none';
+
+        // Show loading state
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i data-lucide="loader-circle" class="icon-sm spin"></i> Envoi en cours…';
+        lucide.createIcons();
+
+        // Simulate send (replace with real Django POST)
+        setTimeout(() => {
+            steps.forEach(s => s.classList.remove('fin-step--active'));
+            steps.forEach(s => s.classList.add('fin-step--done'));
+            showPanel('panel-success');
+        }, 1800);
+    });
+});
+</script>
+
+</body>
+</html>

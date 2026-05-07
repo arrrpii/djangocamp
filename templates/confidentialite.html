@@ -1,0 +1,197 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Politique de confidentialité – CreditCamp</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <style>
+        .legal { max-width: 760px; margin: 0 auto; padding: 60px 24px 80px; }
+        .legal h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; color: #1a2636; }
+        .legal .legal__date { color: #6b7c93; font-size: 0.9rem; margin-bottom: 40px; display: block; }
+        .legal h2 { font-size: 1.15rem; font-weight: 700; color: #1a3a5c; margin: 36px 0 10px; }
+        .legal p, .legal li { color: #3d4f63; line-height: 1.75; font-size: 0.97rem; }
+        .legal ul { padding-left: 20px; margin: 8px 0; }
+        .legal li { margin-bottom: 4px; }
+        .legal a { color: #2e7d32; }
+        .legal hr { border: none; border-top: 1px solid #dde3ec; margin: 40px 0; }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar__inner">
+        <a href="{% url 'home' %}" class="navbar__logo">
+            <span class="logo-credit">CREDIT</span><span class="logo-camp">CAMP</span>
+        </a>
+        <nav class="navbar__nav">
+            <a href="{% url 'services' %}">Nos services</a>
+            <a href="{% url 'missions' %}">Nos missions</a>
+            <a href="{% url 'actualites' %}">Actualités</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+        <a href="{% url 'financement' %}" class="btn btn--primary">Demande de financement</a>
+        <button class="navbar__burger" aria-label="Menu" id="burgerBtn">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main class="legal">
+    <h1>Politique de confidentialité</h1>
+    <span class="legal__date">Dernière mise à jour : mai 2026</span>
+
+    <h2>1. Responsable du traitement</h2>
+    <p>
+        <strong>CreditCamp</strong> — 242 Rue Claude Nicolas Ledoux, 30900 Nîmes<br>
+        Email : <a href="mailto:contact@creditcamp.fr">contact@creditcamp.fr</a> —
+        Tél. : <a href="tel:+330972315340">09 72 31 53 40</a>
+    </p>
+
+    <hr>
+
+    <h2>2. Données collectées</h2>
+    <p>Dans le cadre de nos services, nous pouvons collecter les données suivantes :</p>
+    <ul>
+        <li>Données d'identification : nom, prénom, email, téléphone</li>
+        <li>Données professionnelles : nom de l'établissement, type de projet, montant estimé</li>
+        <li>Données de navigation : adresse IP, pages visitées, cookies techniques</li>
+        <li>Contenu des messages envoyés via le formulaire de contact ou l'assistant virtuel</li>
+    </ul>
+
+    <hr>
+
+    <h2>3. Finalités du traitement</h2>
+    <p>Vos données sont utilisées pour :</p>
+    <ul>
+        <li>Traiter vos demandes de financement et vous recontacter</li>
+        <li>Améliorer la qualité de nos services</li>
+        <li>Assurer le fonctionnement technique du site</li>
+        <li>Respecter nos obligations légales et réglementaires</li>
+    </ul>
+
+    <hr>
+
+    <h2>4. Base légale</h2>
+    <p>
+        Le traitement de vos données repose sur votre consentement explicite (formulaire de contact),
+        l'exécution d'un contrat ou de mesures précontractuelles, ainsi que le respect d'obligations légales.
+    </p>
+
+    <hr>
+
+    <h2>5. Destinataires des données</h2>
+    <p>
+        Vos données ne sont jamais vendues ni transmises à des tiers à des fins commerciales.
+        Elles peuvent être partagées avec nos partenaires bancaires et financiers
+        dans le cadre strict de l'instruction de votre dossier, avec votre accord.
+    </p>
+
+    <hr>
+
+    <h2>6. Durée de conservation</h2>
+    <p>
+        Vos données sont conservées pendant la durée nécessaire au traitement de votre demande,
+        augmentée des délais légaux applicables (généralement 3 à 5 ans pour les données contractuelles).
+    </p>
+
+    <hr>
+
+    <h2>7. Vos droits</h2>
+    <p>Conformément au RGPD, vous disposez des droits suivants :</p>
+    <ul>
+        <li><strong>Droit d'accès</strong> : obtenir une copie de vos données</li>
+        <li><strong>Droit de rectification</strong> : corriger des données inexactes</li>
+        <li><strong>Droit à l'effacement</strong> : demander la suppression de vos données</li>
+        <li><strong>Droit d'opposition</strong> : vous opposer à certains traitements</li>
+        <li><strong>Droit à la portabilité</strong> : recevoir vos données dans un format structuré</li>
+    </ul>
+    <p>
+        Pour exercer ces droits, contactez-nous à
+        <a href="mailto:contact@creditcamp.fr">contact@creditcamp.fr</a>.
+        Vous pouvez également introduire une réclamation auprès de la
+        <a href="https://www.cnil.fr" target="_blank" rel="noopener">CNIL</a>.
+    </p>
+
+    <hr>
+
+    <h2>8. Cookies</h2>
+    <p>
+        Ce site utilise uniquement des cookies techniques strictement nécessaires à son fonctionnement
+        (session, sécurité CSRF). Aucun cookie publicitaire ou de tracking tiers n'est déposé.
+    </p>
+
+    <hr>
+
+    <p style="margin-top:32px;">
+        Pour toute question relative à vos données personnelles, contactez-nous via notre
+        <a href="{% url 'contact' %}">formulaire de contact</a>.
+    </p>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer__grid">
+        <div class="footer__brand">
+            <a href="{% url 'home' %}" class="navbar__logo footer__logo">
+                <span class="logo-credit">CREDIT</span><span class="logo-camp">CAMP</span>
+            </a>
+            <p>Courtier en crédit professionnel spécialisé dans l'hôtellerie de plein air. Partenaire du réseau CrediPro.</p>
+            <div class="footer__contact">
+                <a href="tel:+330972315340"><i data-lucide="phone" class="icon-sm icon-pink"></i> 09 72 31 53 40</a>
+                <a href="mailto:contact@creditcamp.fr"><i data-lucide="mail" class="icon-sm icon-purple"></i> contact@creditcamp.fr</a>
+            </div>
+        </div>
+        <div class="footer__col">
+            <h5>Services</h5>
+            <ul>
+                <li><a href="{% url 'services' %}#fonds">Fonds de commerce</a></li>
+                <li><a href="{% url 'services' %}#parts">Parts sociales</a></li>
+                <li><a href="{% url 'services' %}#foncier">Foncier</a></li>
+                <li><a href="{% url 'services' %}#travaux">Travaux &amp; Équipements</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h5>Entreprise</h5>
+            <ul>
+                <li><a href="{% url 'missions' %}">Nos missions</a></li>
+                <li><a href="{% url 'clients' %}">Nos clients</a></li>
+                <li><a href="{% url 'actualites' %}">Actualités</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h5>Légal</h5>
+            <ul>
+                <li><a href="{% url 'mentions' %}">Mentions légales</a></li>
+                <li><a href="{% url 'confidentialite' %}">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer__bottom">
+        <p>© 2026 CreditCamp — Trouvons le financement qu'il vous faut. Tous droits réservés.</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+    const burger = document.getElementById('burgerBtn');
+    const nav = document.querySelector('.navbar__nav');
+    burger.addEventListener('click', () => {
+        nav.classList.toggle('navbar__nav--open');
+        burger.classList.toggle('active');
+    });
+    const header = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('navbar--scrolled', window.scrollY > 10);
+    });
+});
+</script>
+</body>
+</html>

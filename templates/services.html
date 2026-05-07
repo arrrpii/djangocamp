@@ -1,0 +1,308 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Services – CreditCamp</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/services.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="navbar__inner">
+        <a href="{% url 'home' %}" class="navbar__logo">
+            <span class="logo-credit">CREDIT</span><span class="logo-camp">CAMP</span>
+        </a>
+        <nav class="navbar__nav">
+            <a href="{% url 'services' %}" class="nav--active">Nos services</a>
+            <a href="{% url 'missions' %}">Nos missions</a>
+            <a href="{% url 'actualites' %}">Actualités</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+        <a href="{% url 'financement' %}" class="btn btn--primary">Demande de financement</a>
+        <button class="navbar__burger" aria-label="Menu" id="burgerBtn">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+    <div class="page-hero__bg">
+        <img src="{% static 'images/services-hero.jpg' %}" alt="Services CreditCamp" class="page-hero__img">
+        <div class="page-hero__overlay"></div>
+    </div>
+    <div class="page-hero__content fade-in">
+        <p class="page-hero__breadcrumb">
+            <a href="{% url 'home' %}">Accueil</a>
+            <i data-lucide="chevron-right" class="icon-sm"></i>
+            Nos services
+        </p>
+        <h1 class="page-hero__title">
+            Nos <span class="text-orange">services</span>
+        </h1>
+        <p class="page-hero__subtitle">
+            Votre courtier en financement professionnel à destination des campings et établissements
+            d'hôtellerie de plein air vous apporte son aide dans vos recherches. Grâce à nos
+            nombreuses solutions, nous apportons un financement adapté à vos besoins.
+        </p>
+    </div>
+</section>
+
+<!-- QUE FAIRE FINANCER -->
+<section class="financer section" id="fonds">
+    <div class="container financer__grid">
+        <div class="financer__left fade-in-left">
+            <h2 class="section-title">
+                Que faire <span class="text-green">financer</span> ?
+            </h2>
+            <p class="section-subtitle">
+                Nous construisons avec vous un plan de financement adéquat en amont de la
+                réalisation des prévisionnels de votre expert-comptable.
+            </p>
+            <div class="financer__cards">
+                <a href="#fonds" class="financer__card fade-in">
+                    <span class="financer__card-icon"><i data-lucide="store"></i></span>
+                    <span>Achat de fonds de commerce</span>
+                </a>
+                <a href="#foncier" class="financer__card fade-in">
+                    <span class="financer__card-icon"><i data-lucide="map-pin"></i></span>
+                    <span>Achat de foncier &amp; terrain</span>
+                </a>
+                <a href="#parts" class="financer__card fade-in">
+                    <span class="financer__card-icon"><i data-lucide="users"></i></span>
+                    <span>Achat de parts sociales</span>
+                </a>
+                <a href="#travaux" class="financer__card fade-in">
+                    <span class="financer__card-icon"><i data-lucide="wrench"></i></span>
+                    <span>Financement de travaux</span>
+                </a>
+                <a href="#mobil" class="financer__card fade-in">
+                    <span class="financer__card-icon"><i data-lucide="tent"></i></span>
+                    <span>Mobil-homes &amp; parc locatif</span>
+                </a>
+                <a href="#materiel" class="financer__card fade-in">
+                    <span class="financer__card-icon"><i data-lucide="package"></i></span>
+                    <span>Matériel &amp; équipements</span>
+                </a>
+                <a href="#tresorerie" class="financer__card fade-in financer__card--wide">
+                    <span class="financer__card-icon"><i data-lucide="piggy-bank"></i></span>
+                    <span>Solutions de trésorerie</span>
+                </a>
+            </div>
+        </div>
+        <div class="financer__right fade-in-right">
+            <img src="{% static 'images/camping-service.jpg' %}" alt="Camping vue aérienne" class="financer__photo">
+            <div class="financer__badge">
+                <i data-lucide="circle-check" class="icon-green"></i>
+                <span>Financement sur mesure pour chaque projet</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NOS SOLUTIONS DE FINANCEMENT -->
+<section class="solutions section section--beige">
+    <div class="container">
+        <div class="solutions__header fade-in">
+            <h2 class="section-title text-center">
+                Nos <span class="text-green">solutions</span> de financement
+            </h2>
+            <p class="section-subtitle text-center">
+                Plus de 100 conventions auprès de financeurs couvrant la France entière : banques
+                nationales, régionales, plateformes de crowdlending et établissements spécialisés.
+            </p>
+        </div>
+        <div class="solutions__grid">
+            <div class="solutions__card fade-in">
+                <div class="solutions__card-icon"><i data-lucide="credit-card"></i></div>
+                <h3>Crédit classique</h3>
+                <p>Prêt bancaire traditionnel adapté aux projets HPA.</p>
+            </div>
+            <div class="solutions__card fade-in">
+                <div class="solutions__card-icon"><i data-lucide="file-text"></i></div>
+                <h3>Crédit-bail</h3>
+                <p>Location avec option d'achat pour vos équipements.</p>
+            </div>
+            <div class="solutions__card fade-in">
+                <div class="solutions__card-icon"><i data-lucide="trending-up"></i></div>
+                <h3>Affacturage</h3>
+                <p>Optimisez votre trésorerie via vos créances.</p>
+            </div>
+            <div class="solutions__card fade-in">
+                <div class="solutions__card-icon"><i data-lucide="building-2"></i></div>
+                <h3>Leasing LLD</h3>
+                <p>Location longue durée pour votre matériel.</p>
+            </div>
+            <div class="solutions__card fade-in">
+                <div class="solutions__card-icon"><i data-lucide="users-2"></i></div>
+                <h3>Crowdlending</h3>
+                <p>Financement participatif pour diversifier vos sources.</p>
+            </div>
+            <div class="solutions__card fade-in">
+                <div class="solutions__card-icon"><i data-lucide="repeat"></i></div>
+                <h3>Lease-back</h3>
+                <p>Cession et reprise en location de vos actifs.</p>
+            </div>
+            <div class="solutions__card fade-in">
+                <div class="solutions__card-icon"><i data-lucide="wallet"></i></div>
+                <h3>Haut-de-bilan</h3>
+                <p>Renforcement de vos fonds propres.</p>
+            </div>
+            <div class="solutions__card fade-in">
+                <div class="solutions__card-icon"><i data-lucide="landmark"></i></div>
+                <h3>Prêt in fine</h3>
+                <p>Remboursement du capital à l'échéance.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- AVANTAGES + STAT BANNER -->
+<section class="avantages section">
+    <div class="container">
+        <div class="avantages__cards">
+            <div class="avantages__card fade-in">
+                <div class="avantages__card-icon avantages__card-icon--orange">
+                    <i data-lucide="bar-chart-2"></i>
+                </div>
+                <h3>10 ans d'expérience</h3>
+                <p>Plus de 100 millions d'euros de financements obtenus et 250+ projets financés dans le secteur HPA.</p>
+            </div>
+            <div class="avantages__card fade-in">
+                <div class="avantages__card-icon avantages__card-icon--orange">
+                    <i data-lucide="shield-check"></i>
+                </div>
+                <h3>Rémunérés au succès</h3>
+                <p>Tarification transparente. Nos frais ne sont dus qu'à l'issue du 1er déblocage des fonds.</p>
+            </div>
+            <div class="avantages__card fade-in">
+                <div class="avantages__card-icon avantages__card-icon--orange">
+                    <i data-lucide="monitor"></i>
+                </div>
+                <h3>Suivi 100% digitalisé</h3>
+                <p>Suivez l'avancée de votre dossier en temps réel grâce à notre plateforme partenaire CrediPro.</p>
+            </div>
+        </div>
+        <div class="stat-banner fade-in">
+            <div class="stat-banner__content">
+                <span class="stat-banner__number">85%+</span>
+                <span class="stat-banner__label">Taux d'accords sur nos dossiers</span>
+                <p class="stat-banner__desc">
+                    Les délais de traitement, transmission et réponse sont considérablement
+                    réduits grâce à notre processus digitalisé.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section class="contact-cta section section--beige">
+    <div class="container">
+        <div class="contact-cta__box fade-in">
+            <h2 class="section-title text-center">
+                Confiez-nous votre <span class="text-green">recherche</span>
+            </h2>
+            <p class="section-subtitle text-center">
+                Contactez nos équipes ! Nous sommes disponibles sur Nîmes et alentours mais aussi en France entière.
+            </p>
+            <p class="contact-cta__address">
+                <i data-lucide="map-pin" class="icon-sm icon-green"></i>
+                242 Rue Claude Nicolas Ledoux, 30900 Nîmes
+            </p>
+            <div class="contact-cta__actions">
+                <a href="{% url 'financement' %}" class="btn btn--primary">
+                    Demande de financement <i data-lucide="arrow-right" class="icon-sm"></i>
+                </a>
+                <a href="tel:+330972315340" class="btn btn--outline">
+                    <i data-lucide="phone" class="icon-sm"></i> 09 72 31 53 40
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer__grid">
+        <div class="footer__brand">
+            <a href="{% url 'home' %}" class="navbar__logo footer__logo">
+                <span class="logo-credit">CREDIT</span><span class="logo-camp">CAMP</span>
+            </a>
+            <p>Courtier en crédit professionnel spécialisé dans l'hôtellerie de plein air. Partenaire du réseau CrediPro.</p>
+            <div class="footer__contact">
+                <a href="tel:+330972315340"><i data-lucide="phone" class="icon-sm icon-pink"></i> 09 72 31 53 40</a>
+                <a href="mailto:contact@creditcamp.fr"><i data-lucide="mail" class="icon-sm icon-purple"></i> contact@creditcamp.fr</a>
+            </div>
+        </div>
+        <div class="footer__col">
+            <h5>Services</h5>
+            <ul>
+                <li><a href="{% url 'services' %}#fonds">Fonds de commerce</a></li>
+                <li><a href="{% url 'services' %}#parts">Parts sociales</a></li>
+                <li><a href="{% url 'services' %}#foncier">Foncier</a></li>
+                <li><a href="{% url 'services' %}#travaux">Travaux &amp; Équipements</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h5>Entreprise</h5>
+            <ul>
+                <li><a href="{% url 'missions' %}">Nos missions</a></li>
+                <li><a href="{% url 'clients' %}">Nos clients</a></li>
+                <li><a href="{% url 'actualites' %}">Actualités</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h5>Légal</h5>
+            <ul>
+                <li><a href="{% url 'mentions' %}">Mentions légales</a></li>
+                <li><a href="{% url 'confidentialite' %}">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer__bottom">
+        <p>© 2026 CreditCamp — Trouvons le financement qu'il vous faut. Tous droits réservés.</p>
+    </div>
+</footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        lucide.createIcons();
+
+        const burger = document.getElementById('burgerBtn');
+        const nav = document.querySelector('.navbar__nav');
+        burger.addEventListener('click', () => {
+            nav.classList.toggle('navbar__nav--open');
+            burger.classList.toggle('active');
+        });
+
+        const header = document.querySelector('.navbar');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('navbar--scrolled', window.scrollY > 10);
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right')
+            .forEach(el => observer.observe(el));
+    });
+</script>
+
+</body>
+</html>

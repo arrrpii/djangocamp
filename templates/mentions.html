@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mentions légales – CreditCamp</title>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <style>
+        .legal { max-width: 760px; margin: 0 auto; padding: 60px 24px 80px; }
+        .legal h1 { font-size: 2rem; font-weight: 800; margin-bottom: 8px; color: #1a2636; }
+        .legal .legal__date { color: #6b7c93; font-size: 0.9rem; margin-bottom: 40px; display: block; }
+        .legal h2 { font-size: 1.15rem; font-weight: 700; color: #1a3a5c; margin: 36px 0 10px; }
+        .legal p, .legal li { color: #3d4f63; line-height: 1.75; font-size: 0.97rem; }
+        .legal ul { padding-left: 20px; margin: 8px 0; }
+        .legal li { margin-bottom: 4px; }
+        .legal a { color: #2e7d32; }
+        .legal hr { border: none; border-top: 1px solid #dde3ec; margin: 40px 0; }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="navbar__inner">
+        <a href="{% url 'home' %}" class="navbar__logo">
+            <span class="logo-credit">CREDIT</span><span class="logo-camp">CAMP</span>
+        </a>
+        <nav class="navbar__nav">
+            <a href="{% url 'services' %}">Nos services</a>
+            <a href="{% url 'missions' %}">Nos missions</a>
+            <a href="{% url 'actualites' %}">Actualités</a>
+            <a href="{% url 'contact' %}">Contact</a>
+        </nav>
+        <a href="{% url 'financement' %}" class="btn btn--primary">Demande de financement</a>
+        <button class="navbar__burger" aria-label="Menu" id="burgerBtn">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main class="legal">
+    <h1>Mentions légales</h1>
+    <span class="legal__date">Dernière mise à jour : mai 2026</span>
+
+    <h2>1. Éditeur du site</h2>
+    <p>
+        Le site <strong>creditcamp.fr</strong> est édité par la société <strong>CreditCamp</strong>,
+        courtier en crédit professionnel immatriculé à l'ORIAS.
+    </p>
+    <ul>
+        <li><strong>Adresse :</strong> 242 Rue Claude Nicolas Ledoux, 30900 Nîmes</li>
+        <li><strong>Téléphone :</strong> <a href="tel:+330972315340">09 72 31 53 40</a></li>
+        <li><strong>Email :</strong> <a href="mailto:contact@creditcamp.fr">contact@creditcamp.fr</a></li>
+    </ul>
+
+    <hr>
+
+    <h2>2. Hébergement</h2>
+    <p>
+        Ce site est hébergé par un prestataire d'hébergement professionnel.
+        Les coordonnées de l'hébergeur sont disponibles sur simple demande.
+    </p>
+
+    <hr>
+
+    <h2>3. Propriété intellectuelle</h2>
+    <p>
+        L'ensemble des contenus présents sur ce site (textes, images, graphismes, logo, icônes, etc.)
+        est la propriété exclusive de CreditCamp ou de ses partenaires et est protégé par les lois
+        françaises et internationales relatives à la propriété intellectuelle.
+        Toute reproduction, représentation, modification ou adaptation, totale ou partielle,
+        est strictement interdite sans autorisation préalable écrite.
+    </p>
+
+    <hr>
+
+    <h2>4. Responsabilité</h2>
+    <p>
+        CreditCamp s'efforce d'assurer l'exactitude et la mise à jour des informations diffusées
+        sur ce site. Toutefois, CreditCamp ne peut garantir l'exactitude, la précision ou
+        l'exhaustivité des informations mises à disposition. CreditCamp se réserve le droit de
+        corriger à tout moment le contenu de ce site.
+    </p>
+
+    <hr>
+
+    <h2>5. Liens hypertextes</h2>
+    <p>
+        Le site peut contenir des liens vers des sites tiers. CreditCamp n'exerce aucun contrôle
+        sur ces sites et décline toute responsabilité quant à leur contenu ou leur politique de
+        confidentialité.
+    </p>
+
+    <hr>
+
+    <h2>6. Droit applicable</h2>
+    <p>
+        Le présent site et ses mentions légales sont soumis au droit français.
+        En cas de litige, les tribunaux français seront seuls compétents.
+    </p>
+
+    <hr>
+
+    <p style="margin-top:32px;">
+        Pour toute question, contactez-nous via notre <a href="{% url 'contact' %}">formulaire de contact</a>
+        ou par téléphone au <a href="tel:+330972315340">09 72 31 53 40</a>.
+    </p>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer__grid">
+        <div class="footer__brand">
+            <a href="{% url 'home' %}" class="navbar__logo footer__logo">
+                <span class="logo-credit">CREDIT</span><span class="logo-camp">CAMP</span>
+            </a>
+            <p>Courtier en crédit professionnel spécialisé dans l'hôtellerie de plein air. Partenaire du réseau CrediPro.</p>
+            <div class="footer__contact">
+                <a href="tel:+330972315340"><i data-lucide="phone" class="icon-sm icon-pink"></i> 09 72 31 53 40</a>
+                <a href="mailto:contact@creditcamp.fr"><i data-lucide="mail" class="icon-sm icon-purple"></i> contact@creditcamp.fr</a>
+            </div>
+        </div>
+        <div class="footer__col">
+            <h5>Services</h5>
+            <ul>
+                <li><a href="{% url 'services' %}#fonds">Fonds de commerce</a></li>
+                <li><a href="{% url 'services' %}#parts">Parts sociales</a></li>
+                <li><a href="{% url 'services' %}#foncier">Foncier</a></li>
+                <li><a href="{% url 'services' %}#travaux">Travaux &amp; Équipements</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h5>Entreprise</h5>
+            <ul>
+                <li><a href="{% url 'missions' %}">Nos missions</a></li>
+                <li><a href="{% url 'clients' %}">Nos clients</a></li>
+                <li><a href="{% url 'actualites' %}">Actualités</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h5>Légal</h5>
+            <ul>
+                <li><a href="{% url 'mentions' %}">Mentions légales</a></li>
+                <li><a href="{% url 'confidentialite' %}">Politique de confidentialité</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer__bottom">
+        <p>© 2026 CreditCamp — Trouvons le financement qu'il vous faut. Tous droits réservés.</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    lucide.createIcons();
+    const burger = document.getElementById('burgerBtn');
+    const nav = document.querySelector('.navbar__nav');
+    burger.addEventListener('click', () => {
+        nav.classList.toggle('navbar__nav--open');
+        burger.classList.toggle('active');
+    });
+    const header = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+        header.classList.toggle('navbar--scrolled', window.scrollY > 10);
+    });
+});
+</script>
+</body>
+</html>
