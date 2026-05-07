@@ -133,9 +133,48 @@
 .avantages__card p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.6; }
 
 /* STAT BANNER */
-.stat-banner { background: var(--green); border-radius: var(--radius-lg); padding: 56px 48px; text-align: center; }
-.stat-banner__content { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-.stat-banner__number { font-family: var(--font-head); font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; color: var(--white); line-height: 1; }
+.stat-banner {
+    position: relative;
+    border-radius: var(--radius-lg);
+    padding: 56px 48px;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 50%, #388e3c 100%);
+    background-size: 200% 200%;
+    animation: statGradientShift 6s ease infinite;
+}
+@keyframes statGradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* decorative rings */
+.stat-banner__ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.12);
+    pointer-events: none;
+    animation: ringPulse 4s ease-in-out infinite;
+}
+.stat-banner__ring--1 { width: 220px; height: 220px; top: -60px; left: -60px; animation-delay: 0s; }
+.stat-banner__ring--2 { width: 160px; height: 160px; bottom: -40px; right: 60px; animation-delay: 1.3s; }
+.stat-banner__ring--3 { width: 100px; height: 100px; top: 20px; right: -20px; animation-delay: 2.6s; }
+@keyframes ringPulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50%       { opacity: 0.9; transform: scale(1.08); }
+}
+
+.stat-banner__content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.stat-banner__number {
+    font-family: var(--font-head);
+    font-size: clamp(3rem, 6vw, 5rem);
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.2);
+    letter-spacing: -1px;
+}
 .stat-banner__label { font-family: var(--font-head); font-size: 1.1rem; font-weight: 600; color: rgba(255,255,255,0.9); }
 .stat-banner__desc { font-size: 0.9rem; color: rgba(255,255,255,0.7); max-width: 480px; line-height: 1.7; margin-top: 4px; }
 

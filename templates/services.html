@@ -92,10 +92,6 @@
                     <span class="financer__card-icon"><i data-lucide="package"></i></span>
                     <span>Matériel &amp; équipements</span>
                 </a>
-                <a href="#tresorerie" class="financer__card fade-in financer__card--wide">
-                    <span class="financer__card-icon"><i data-lucide="piggy-bank"></i></span>
-                    <span>Solutions de trésorerie</span>
-                </a>
             </div>
         </div>
         <div class="financer__right fade-in-right">
@@ -191,9 +187,14 @@
                 <p>Suivez l'avancée de votre dossier en temps réel grâce à notre plateforme partenaire CrediPro.</p>
             </div>
         </div>
-        <div class="stat-banner fade-in">
+        <div class="stat-banner fade-in" id="statBanner">
+            <div class="stat-banner__ring stat-banner__ring--1"></div>
+            <div class="stat-banner__ring stat-banner__ring--2"></div>
+            <div class="stat-banner__ring stat-banner__ring--3"></div>
             <div class="stat-banner__content">
-                <span class="stat-banner__number">85%+</span>
+                <span class="stat-banner__number">
+                    <span id="statCount">0</span>%+
+                </span>
                 <span class="stat-banner__label">Taux d'accords sur nos dossiers</span>
                 <p class="stat-banner__desc">
                     Les délais de traitement, transmission et réponse sont considérablement
@@ -301,8 +302,34 @@
 
         document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right')
             .forEach(el => observer.observe(el));
+
+        // Count-up animation for stat banner
+        const statEl = document.getElementById('statCount');
+        let counted = false;
+        const countObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !counted) {
+                    counted = true;
+                    const target = 85;
+                    const duration = 1800;
+                    const start = performance.now();
+                    const tick = (now) => {
+                        const elapsed = now - start;
+                        const progress = Math.min(elapsed / duration, 1);
+                        const ease = 1 - Math.pow(1 - progress, 3);
+                        statEl.textContent = Math.floor(ease * target);
+                        if (progress < 1) requestAnimationFrame(tick);
+                        else statEl.textContent = target;
+                    };
+                    requestAnimationFrame(tick);
+                    countObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        countObserver.observe(document.getElementById('statBanner'));
     });
 </script>
 
+{% include 'partials/chatbot.html' %}
 </body>
 </html>
