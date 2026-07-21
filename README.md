@@ -1,4 +1,4 @@
-# CreditCamp — AI-Powered Website with RAG Chatbot
+# CreditCamp - AI-Powered Website with RAG Chatbot
 
 A demo website built for a client company ("CreditCamp"), featuring a custom AI chatbot that answers visitor questions using Retrieval-Augmented Generation (RAG) grounded in the site's own content.
 
